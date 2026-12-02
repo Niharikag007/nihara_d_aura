@@ -302,7 +302,7 @@ export default function Products() {
       header: 'Product',
       sortable: true,
       render: (val, row) => {
-        const image = row.image || (Array.isArray(row.images) && row.images[0]) || getProductImage(row);
+        const image = getProductImage(row);
         return (
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg overflow-hidden bg-stone-100 dark:bg-stone-800 flex-shrink-0 border border-inherit relative">
