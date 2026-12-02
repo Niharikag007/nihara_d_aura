@@ -239,8 +239,8 @@ export default function HeroSlider() {
       tabIndex={0}
       aria-label="Jewellery and Makeup Hero Banner Carousel"
     >
-      {/* Full Width Slide Container */}
-      <div className="relative w-full h-[550px] sm:h-[680px] md:h-[750px] lg:h-[800px] xl:h-[850px]">
+      {/* Half/Medium-Screen Slide Container */}
+      <div className="relative w-full h-[400px] sm:h-[450px] md:h-[490px] lg:h-[520px] xl:h-[540px]">
         {bannerSlides.map((slide, index) => {
           const isActive = index === currentIndex;
           const TagIcon = slide.icon;
@@ -272,8 +272,8 @@ export default function HeroSlider() {
               </div>
 
               {/* Full Width Content Overlay */}
-              <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center py-12">
-                <div className="max-w-2xl space-y-4 sm:space-y-6">
+              <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center pt-6 pb-14 sm:pt-8 sm:pb-16">
+                <div className="max-w-2xl space-y-3 sm:space-y-4">
                   
                   {/* Badge & Category Tag */}
                   <div className="flex flex-wrap items-center gap-3">
@@ -290,7 +290,7 @@ export default function HeroSlider() {
                   </div>
 
                   {/* Main Title */}
-                  <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.15] drop-shadow-md">
+                  <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15] drop-shadow-md">
                     {slide.title.split('&').map((part, i) => (
                       <React.Fragment key={i}>
                         {i > 0 && <span className="italic font-normal text-amber-200"> & </span>}
@@ -300,15 +300,15 @@ export default function HeroSlider() {
                   </h1>
 
                   {/* Subtitle / Description */}
-                  <p className="text-sm sm:text-base text-amber-100/90 font-light leading-relaxed max-w-xl drop-shadow">
+                  <p className="text-xs sm:text-base text-amber-100/90 font-light leading-relaxed max-w-xl drop-shadow line-clamp-2 sm:line-clamp-none">
                     {slide.subtitle}
                   </p>
 
                   {/* Call to Action Buttons */}
-                  <div className="pt-3 flex flex-wrap items-center gap-4">
+                  <div className="pt-1 sm:pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
                     <Link
                       to={slide.primaryCtaLink}
-                      className="btn-gold px-7 py-3.5 rounded-full text-xs sm:text-sm uppercase tracking-wider font-bold shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center gap-2 group/btn"
+                      className="btn-gold px-5 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider font-bold shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center gap-2 group/btn"
                     >
                       <span>{slide.primaryCtaText}</span>
                       <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
@@ -316,7 +316,7 @@ export default function HeroSlider() {
 
                     <Link
                       to={slide.secondaryCtaLink}
-                      className="px-7 py-3.5 rounded-full text-xs sm:text-sm uppercase tracking-wider font-semibold bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white transition-all hover:border-amber-300/60"
+                      className="px-5 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider font-semibold bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white transition-all hover:border-amber-300/60"
                     >
                       {slide.secondaryCtaText}
                     </Link>
