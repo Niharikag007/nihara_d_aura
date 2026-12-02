@@ -189,159 +189,7 @@ export default function Home() {
         <HeroSlider />
       </section>
 
-      <section className="px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-        <div className="max-w-7xl mx-auto premium-section">
-          <div className="text-center max-w-3xl mx-auto">
-            <span className="section-eyebrow">Luxury Experience</span>
-            <h2 className="section-title">Crafted for your most precious moments</h2>
-          </div>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-3 max-w-6xl mx-auto">
-            {[
-              {
-                icon: Crown,
-                title: 'Heirloom Craftsmanship',
-                text: 'Each piece balances statement design, distinctive detailing and contemporary elegance for lasting beauty.'
-              },
-              {
-                icon: Sparkles,
-                title: 'Bridal Styling',
-                text: 'From bridal makeup to final finishing touches, every detail is tailored for confidence and camera-ready glow.'
-              },
-              {
-                icon: ShieldCheck,
-                title: 'Thoughtful Details',
-                text: 'Carefully selected fashion jewellery and premium beauty products make every order feel special.'
-              },
-            ].map(({ icon: Icon, title, text }) => (
-              <div key={title} className="premium-card h-full">
-                <span className="premium-card-icon">
-                  <Icon className="w-5 h-5" />
-                </span>
-                <h3 className="text-lg font-serif font-bold text-stone-900 mb-2">{title}</h3>
-                <p className="text-sm text-stone-600 leading-relaxed">{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-stone-900 border-y border-[#DFBC77]/30 text-amber-100 py-6 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
-          
-          <div className="flex items-center justify-center md:justify-start gap-4 px-4">
-            <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-400/20 flex items-center justify-center text-amber-300 flex-shrink-0 shadow-lg">
-              <Award className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold uppercase tracking-wider text-amber-200">Statement Jewellery</h4>
-              <p className="text-[11px] text-stone-400 font-medium mt-0.5">Styles for every occasion</p>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-center md:justify-start gap-4 px-4 border-y md:border-y-0 md:border-x border-white/5 py-6 md:py-0">
-            <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-400/20 flex items-center justify-center text-amber-300 flex-shrink-0 shadow-lg">
-              <UserCheck className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold uppercase tracking-wider text-amber-200">Master Makeup Artists</h4>
-              <p className="text-[11px] text-stone-400 font-medium mt-0.5">Salon & At-Home Specialists</p>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-center md:justify-start gap-4 px-4">
-            <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-400/20 flex items-center justify-center text-amber-300 flex-shrink-0 shadow-lg">
-              <RotateCcw className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold uppercase tracking-wider text-amber-200">Easy Returns & Exchange</h4>
-              <p className="text-[11px] text-stone-400 font-medium mt-0.5">Lifetime Gold Guarantee</p>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 2.5 3-Feature Banner Cards (Real Haute Photography: NEW ARRIVALS, BEST SELLERS, BRIDAL STUDIO) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="flex md:grid md:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto pb-4 md:pb-0 scrollbar-none snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0">
-          
-          {/* Banner 1: NEW ARRIVALS */}
-          <Link 
-            to={`/products?category=${encodeURIComponent(ARTIFICIAL_JEWELLERY.name)}`}
-            className="group relative h-64 sm:h-72 rounded-2xl overflow-hidden shadow-lg border border-[#DFBC77]/40 block w-[84vw] sm:w-[65vw] md:w-auto flex-shrink-0 snap-center"
-          >
-            <img 
-              src="/hero-slide-3.jpg" 
-              alt="New Arrivals"
-              onError={(e) => { e.currentTarget.src = '/hero-slide-1.jpg'; }}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/40 to-transparent flex flex-col justify-end p-6 text-center items-center">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300 mb-1">
-                Polki & Antique Gold
-              </span>
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-white uppercase tracking-wider mb-2 drop-shadow">
-                NEW ARRIVALS
-              </h3>
-              <span className="inline-block px-5 py-2 text-xs uppercase tracking-widest font-bold text-white border border-white/60 rounded-full group-hover:bg-[#C59B27] group-hover:border-[#C59B27] transition-all shadow-md">
-                SHOP NOW &rarr;
-              </span>
-            </div>
-          </Link>
-
-          {/* Banner 2: Best-selling fashion jewellery */}
-          <Link 
-            to="/products" 
-            className="group relative h-64 sm:h-72 rounded-2xl overflow-hidden shadow-lg border border-[#DFBC77]/40 block w-[84vw] sm:w-[65vw] md:w-auto flex-shrink-0 snap-center"
-          >
-            <img 
-              src="/hero-slide-5.jpg" 
-              alt="Best Sellers"
-              onError={(e) => { e.currentTarget.src = '/hero-slide-1.jpg'; }}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/40 to-transparent flex flex-col justify-end p-6 text-center items-center">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300 mb-1">
-                Signature Fashion Jewellery
-              </span>
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-white uppercase tracking-wider mb-2 drop-shadow">
-                BEST SELLERS
-              </h3>
-              <span className="inline-block px-5 py-2 text-xs uppercase tracking-widest font-bold text-white border border-white/60 rounded-full group-hover:bg-[#C59B27] group-hover:border-[#C59B27] transition-all shadow-md">
-                SHOP NOW &rarr;
-              </span>
-            </div>
-          </Link>
-
-          {/* Banner 3: BRIDAL & SALON STUDIO (Elevated to Real HD Airbrush Artistry) */}
-          <Link 
-            to="/book" 
-            className="group relative h-64 sm:h-72 rounded-2xl overflow-hidden shadow-lg border border-[#DFBC77]/40 block w-[84vw] sm:w-[65vw] md:w-auto flex-shrink-0 snap-center"
-          >
-            <img 
-              src="/hero-slide-7.jpg" 
-              alt="Bridal & Salon Studio"
-              onError={(e) => { e.currentTarget.src = '/hero-slide-1.jpg'; }}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/40 to-transparent flex flex-col justify-end p-6 text-center items-center">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300 mb-1">
-                Master Salon & Home Visits
-              </span>
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-white uppercase tracking-wider mb-2 drop-shadow">
-                BRIDAL & SALON STUDIO
-              </h3>
-              <span className="inline-block px-5 py-2 text-xs uppercase tracking-widest font-bold text-white border border-white/60 rounded-full group-hover:bg-[#C59B27] group-hover:border-[#C59B27] transition-all shadow-md">
-                BOOK APPOINTMENT &rarr;
-              </span>
-            </div>
-          </Link>
-
-        </div>
-      </section>
-
-      {/* 2.7 Top Categories Showcase */}
+      {/* 2. Top Categories Showcase */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
         <div className="text-center mb-6">
           <span className="text-[11px] font-bold uppercase tracking-widest text-[#A87D17] block">
@@ -494,6 +342,158 @@ export default function Home() {
             ))}
           </div>
         )}
+      </section>
+
+      <section className="px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div className="max-w-7xl mx-auto premium-section">
+          <div className="text-center max-w-3xl mx-auto">
+            <span className="section-eyebrow">Luxury Experience</span>
+            <h2 className="section-title">Crafted for your most precious moments</h2>
+          </div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-3 max-w-6xl mx-auto">
+            {[
+              {
+                icon: Crown,
+                title: 'Heirloom Craftsmanship',
+                text: 'Each piece balances statement design, distinctive detailing and contemporary elegance for lasting beauty.'
+              },
+              {
+                icon: Sparkles,
+                title: 'Bridal Styling',
+                text: 'From bridal makeup to final finishing touches, every detail is tailored for confidence and camera-ready glow.'
+              },
+              {
+                icon: ShieldCheck,
+                title: 'Thoughtful Details',
+                text: 'Carefully selected fashion jewellery and premium beauty products make every order feel special.'
+              },
+            ].map(({ icon: Icon, title, text }) => (
+              <div key={title} className="premium-card h-full">
+                <span className="premium-card-icon">
+                  <Icon className="w-5 h-5" />
+                </span>
+                <h3 className="text-lg font-serif font-bold text-stone-900 mb-2">{title}</h3>
+                <p className="text-sm text-stone-600 leading-relaxed">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-stone-900 border-y border-[#DFBC77]/30 text-amber-100 py-6 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+          
+          <div className="flex items-center justify-center md:justify-start gap-4 px-4">
+            <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-400/20 flex items-center justify-center text-amber-300 flex-shrink-0 shadow-lg">
+              <Award className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="text-sm font-bold uppercase tracking-wider text-amber-200">Statement Jewellery</h4>
+              <p className="text-[11px] text-stone-400 font-medium mt-0.5">Styles for every occasion</p>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center md:justify-start gap-4 px-4 border-y md:border-y-0 md:border-x border-white/5 py-6 md:py-0">
+            <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-400/20 flex items-center justify-center text-amber-300 flex-shrink-0 shadow-lg">
+              <UserCheck className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="text-sm font-bold uppercase tracking-wider text-amber-200">Master Makeup Artists</h4>
+              <p className="text-[11px] text-stone-400 font-medium mt-0.5">Salon & At-Home Specialists</p>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center md:justify-start gap-4 px-4">
+            <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-400/20 flex items-center justify-center text-amber-300 flex-shrink-0 shadow-lg">
+              <RotateCcw className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="text-sm font-bold uppercase tracking-wider text-amber-200">Easy Returns & Exchange</h4>
+              <p className="text-[11px] text-stone-400 font-medium mt-0.5">Lifetime Gold Guarantee</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 3-Feature Banner Cards (Real Haute Photography: NEW ARRIVALS, BEST SELLERS, BRIDAL STUDIO) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <div className="flex md:grid md:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto pb-4 md:pb-0 scrollbar-none snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0">
+          
+          {/* Banner 1: NEW ARRIVALS */}
+          <Link 
+            to={`/products?category=${encodeURIComponent(ARTIFICIAL_JEWELLERY.name)}`}
+            className="group relative h-64 sm:h-72 rounded-2xl overflow-hidden shadow-lg border border-[#DFBC77]/40 block w-[84vw] sm:w-[65vw] md:w-auto flex-shrink-0 snap-center"
+          >
+            <img 
+              src="/hero-slide-3.jpg" 
+              alt="New Arrivals"
+              onError={(e) => { e.currentTarget.src = '/hero-slide-1.jpg'; }}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/40 to-transparent flex flex-col justify-end p-6 text-center items-center">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300 mb-1">
+                Polki & Antique Gold
+              </span>
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-white uppercase tracking-wider mb-2 drop-shadow">
+                NEW ARRIVALS
+              </h3>
+              <span className="inline-block px-5 py-2 text-xs uppercase tracking-widest font-bold text-white border border-white/60 rounded-full group-hover:bg-[#C59B27] group-hover:border-[#C59B27] transition-all shadow-md">
+                SHOP NOW &rarr;
+              </span>
+            </div>
+          </Link>
+
+          {/* Banner 2: Best-selling fashion jewellery */}
+          <Link 
+            to="/products" 
+            className="group relative h-64 sm:h-72 rounded-2xl overflow-hidden shadow-lg border border-[#DFBC77]/40 block w-[84vw] sm:w-[65vw] md:w-auto flex-shrink-0 snap-center"
+          >
+            <img 
+              src="/hero-slide-5.jpg" 
+              alt="Best Sellers"
+              onError={(e) => { e.currentTarget.src = '/hero-slide-1.jpg'; }}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/40 to-transparent flex flex-col justify-end p-6 text-center items-center">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300 mb-1">
+                Signature Fashion Jewellery
+              </span>
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-white uppercase tracking-wider mb-2 drop-shadow">
+                BEST SELLERS
+              </h3>
+              <span className="inline-block px-5 py-2 text-xs uppercase tracking-widest font-bold text-white border border-white/60 rounded-full group-hover:bg-[#C59B27] group-hover:border-[#C59B27] transition-all shadow-md">
+                SHOP NOW &rarr;
+              </span>
+            </div>
+          </Link>
+
+          {/* Banner 3: BRIDAL & SALON STUDIO (Elevated to Real HD Airbrush Artistry) */}
+          <Link 
+            to="/book" 
+            className="group relative h-64 sm:h-72 rounded-2xl overflow-hidden shadow-lg border border-[#DFBC77]/40 block w-[84vw] sm:w-[65vw] md:w-auto flex-shrink-0 snap-center"
+          >
+            <img 
+              src="/hero-slide-7.jpg" 
+              alt="Bridal & Salon Studio"
+              onError={(e) => { e.currentTarget.src = '/hero-slide-1.jpg'; }}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/40 to-transparent flex flex-col justify-end p-6 text-center items-center">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300 mb-1">
+                Master Salon & Home Visits
+              </span>
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-white uppercase tracking-wider mb-2 drop-shadow">
+                BRIDAL & SALON STUDIO
+              </h3>
+              <span className="inline-block px-5 py-2 text-xs uppercase tracking-widest font-bold text-white border border-white/60 rounded-full group-hover:bg-[#C59B27] group-hover:border-[#C59B27] transition-all shadow-md">
+                BOOK APPOINTMENT &rarr;
+              </span>
+            </div>
+          </Link>
+
+        </div>
       </section>
 
       {/* 4. Luxury Bridal Transformation Spotlight Banner */}
