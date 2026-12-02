@@ -190,7 +190,7 @@ export default function Home() {
       </section>
 
       {/* 2. Top Categories Showcase */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="text-center mb-6">
           <span className="text-[11px] font-bold uppercase tracking-widest text-[#A87D17] block">
             BROWSE BY CATEGORY

@@ -240,7 +240,7 @@ export default function HeroSlider() {
       aria-label="Jewellery and Makeup Hero Banner Carousel"
     >
       {/* Half/Medium-Screen Slide Container */}
-      <div className="relative w-full h-[400px] sm:h-[450px] md:h-[490px] lg:h-[520px] xl:h-[540px]">
+      <div className="relative w-full h-[430px] sm:h-[500px] md:h-[580px] lg:h-[630px] xl:h-[660px]">
         {bannerSlides.map((slide, index) => {
           const isActive = index === currentIndex;
           const TagIcon = slide.icon;
@@ -260,7 +260,7 @@ export default function HeroSlider() {
                   onError={(e) => {
                     e.target.src = slide.fallbackImg;
                   }}
-                  className={`w-full h-full object-cover object-top sm:object-[center_10%] md:object-[center_15%] transition-transform duration-[7000ms] ease-out ${
+                  className={`w-full h-full object-cover object-top sm:object-[center_6%] md:object-[center_8%] transition-transform duration-[7000ms] ease-out ${
                     isActive ? 'scale-105' : 'scale-100'
                   }`}
                   loading={index === 0 ? "eager" : "lazy"}
