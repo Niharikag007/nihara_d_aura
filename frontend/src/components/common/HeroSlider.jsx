@@ -12,6 +12,8 @@ import {
   Play,
   Scissors
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/api';
+import { resolveImageUrl } from '../../utils/imageUrl';
 
 const bannerSlides = [
   {
@@ -161,22 +163,49 @@ const bannerSlides = [
 ];
 
 export default function HeroSlider() {
+  const [slides, setSlides] = useState(bannerSlides);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
   const slideInterval = useRef(null);
 
+  useEffect(() => {
+    let active = true;
+    fetch(`${API_BASE_URL}/banners`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active) return;
+        if (data?.success && Array.isArray(data.banners) && data.banners.length > 0) {
+          setSlides(
+            data.banners.map((b) => ({
+              ...b,
+              icon: Sparkles,
+              image: resolveImageUrl(b.image) || b.image,
+              fallbackImg: '/hero-slide-1.jpg',
+              primaryCtaText: b.primaryCtaText || 'Shop Now',
+              primaryCtaLink: b.primaryCtaLink || '/products',
+            }))
+          );
+          setCurrentIndex(0);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Minimum swipe distance in px
   const minSwipeDistance = 50;
 
   const handleNext = useCallback(() => {
-    setCurrentIndex((prev) => (prev === bannerSlides.length - 1 ? 0 : prev + 1));
-  }, []);
+    setCurrentIndex((prev) => (prev >= slides.length - 1 ? 0 : prev + 1));
+  }, [slides.length]);
 
   const handlePrev = useCallback(() => {
-    setCurrentIndex((prev) => (prev === 0 ? bannerSlides.length - 1 : prev - 1));
-  }, []);
+    setCurrentIndex((prev) => (prev <= 0 ? slides.length - 1 : prev - 1));
+  }, [slides.length]);
 
   const goToSlide = (index) => {
     setCurrentIndex(index);
@@ -241,9 +270,9 @@ export default function HeroSlider() {
     >
       {/* Half/Medium-Screen Slide Container */}
       <div className="relative w-full h-[430px] sm:h-[500px] md:h-[580px] lg:h-[630px] xl:h-[660px]">
-        {bannerSlides.map((slide, index) => {
+        {slides.map((slide, index) => {
           const isActive = index === currentIndex;
-          const TagIcon = slide.icon;
+          const TagIcon = slide.icon || Sparkles;
 
           return (
             <div
@@ -284,9 +313,11 @@ export default function HeroSlider() {
                       {slide.tag}
                     </span>
 
-                    <span className="hidden sm:inline-block px-3 py-1 rounded-full text-[11px] font-medium bg-amber-500/20 backdrop-blur-sm text-amber-200 border border-amber-400/30">
-                      {slide.badge}
-                    </span>
+                    {slide.badge && (
+                      <span className="hidden sm:inline-block px-3 py-1 rounded-full text-[11px] font-medium bg-amber-500/20 backdrop-blur-sm text-amber-200 border border-amber-400/30">
+                        {slide.badge}
+                      </span>
+                    )}
                   </div>
 
                   {/* Main Title */}
@@ -314,12 +345,14 @@ export default function HeroSlider() {
                       <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                     </Link>
 
-                    <Link
-                      to={slide.secondaryCtaLink}
-                      className="px-5 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider font-semibold bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white transition-all hover:border-amber-300/60"
-                    >
-                      {slide.secondaryCtaText}
-                    </Link>
+                    {slide.secondaryCtaText && (
+                      <Link
+                        to={slide.secondaryCtaLink || '/book'}
+                        className="px-5 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider font-semibold bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white transition-all hover:border-amber-300/60"
+                      >
+                        {slide.secondaryCtaText}
+                      </Link>
+                    )}
                   </div>
 
                 </div>
@@ -352,7 +385,7 @@ export default function HeroSlider() {
         
         {/* Slide Counter & Indicators */}
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-3 bg-stone-950/70 backdrop-blur-md px-4 py-2 rounded-full border border-white/15">
-          {bannerSlides.map((_, index) => (
+          {slides.map((_, index) => (
             <button
               key={index}
               onClick={() => goToSlide(index)}
@@ -365,7 +398,7 @@ export default function HeroSlider() {
             />
           ))}
           <span className="ml-2 text-xs font-mono text-amber-200/90 font-semibold tracking-wider">
-            0{currentIndex + 1} / 0{bannerSlides.length}
+            {String(currentIndex + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
           </span>
         </div>
 

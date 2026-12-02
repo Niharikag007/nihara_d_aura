@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, BarChart3, Package, ShoppingBag, CalendarDays, Scissors, Layers, Boxes,
-  Tag, Users, BookOpen, Settings, Moon, Sun, ChevronLeft, Sparkles, LogOut
+  Tag, Users, BookOpen, Settings, Moon, Sun, ChevronLeft, Sparkles, LogOut, Image
 } from 'lucide-react';
 import useAdminStore from '../../store/useAdminStore';
 import { useAuth } from '../../context/AuthContext';
@@ -20,6 +20,7 @@ const navGroups = [
     items: [
       { to: '/admin/products', icon: Package, label: 'Products', badgeKey: 'products' },
       { to: '/admin/categories', icon: Layers, label: 'Categories', badgeKey: 'categories' },
+      { to: '/admin/banners', icon: Image, label: 'Banners' },
       { to: '/admin/inventory', icon: Boxes, label: 'Inventory', badgeKey: 'lowStock' },
       { to: '/admin/services', icon: Scissors, label: 'Services', badgeKey: 'services' },
       { to: '/admin/artists', icon: Sparkles, label: 'Artists' },

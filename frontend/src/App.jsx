@@ -49,6 +49,7 @@ const Overview = lazy(() => lazyRetry(() => import('./pages/admin/Overview')));
 const Analytics = lazy(() => lazyRetry(() => import('./pages/admin/Analytics')));
 const AdminProducts = lazy(() => lazyRetry(() => import('./pages/admin/Products')));
 const AdminCategories = lazy(() => lazyRetry(() => import('./pages/admin/Categories')));
+const AdminBanners = lazy(() => lazyRetry(() => import('./pages/admin/Banners')));
 const AdminInventory = lazy(() => lazyRetry(() => import('./pages/admin/Inventory')));
 const AdminServices = lazy(() => lazyRetry(() => import('./pages/admin/Services')));
 const AdminArtists = lazy(() => lazyRetry(() => import('./pages/admin/Artists')));
@@ -135,6 +136,7 @@ function AppLayout() {
               <Route path="analytics" element={<Analytics />} />
               <Route path="products" element={<AdminProducts />} />
               <Route path="categories" element={<AdminCategories />} />
+              <Route path="banners" element={<AdminBanners />} />
               <Route path="inventory" element={<AdminInventory />} />
               <Route path="services" element={<AdminServices />} />
               <Route path="artists" element={<AdminArtists />} />

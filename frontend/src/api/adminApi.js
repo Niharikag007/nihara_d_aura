@@ -150,6 +150,24 @@ export const adminApi = {
   },
   async deleteOrder(id) {
     return request(`/orders/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  },
+  async getBanners() {
+    return request('/all', {}, '/banners');
+  },
+  async createBanner(banner) {
+    if (banner instanceof FormData) {
+      return request('', { method: 'POST', body: banner }, '/banners');
+    }
+    return request('', json('POST', banner), '/banners');
+  },
+  async updateBanner(id, patch) {
+    if (patch instanceof FormData) {
+      return request(`/${encodeURIComponent(id)}`, { method: 'PUT', body: patch }, '/banners');
+    }
+    return request(`/${encodeURIComponent(id)}`, json('PUT', patch), '/banners');
+  },
+  async deleteBanner(id) {
+    return request(`/${encodeURIComponent(id)}`, { method: 'DELETE' }, '/banners');
   }
 };
 
