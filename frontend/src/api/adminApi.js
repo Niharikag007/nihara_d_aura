@@ -168,6 +168,9 @@ export const adminApi = {
   },
   async deleteBanner(id) {
     return request(`/${encodeURIComponent(id)}`, { method: 'DELETE' }, '/banners');
+  },
+  async seedDefaultBanners() {
+    return request('/seed-defaults', { method: 'POST' }, '/banners');
   }
 };
 

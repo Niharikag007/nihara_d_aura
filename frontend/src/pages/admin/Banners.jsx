@@ -205,6 +205,19 @@ export default function Banners() {
     }
   };
 
+  const handleSeedDefaults = async () => {
+    setSaving(true);
+    try {
+      const res = await adminApi.seedDefaultBanners();
+      showToast(res.message || 'Website banners imported!', 'success');
+      setBanners(res.banners || []);
+    } catch (err) {
+      showToast(err.message || 'Failed to import default banners', 'error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const surface = darkMode ? 'bg-[#1a1717] border-white/10' : 'bg-white border-[#e7dfd1]';
   const heading = darkMode ? 'text-white' : 'text-[#241b18]';
   const muted = darkMode ? 'text-stone-400' : 'text-stone-500';
@@ -247,7 +260,21 @@ export default function Banners() {
         <div className={`rounded-2xl border p-12 text-center ${surface}`}>
           <ImageIcon className={`mx-auto mb-3 h-10 w-10 ${muted}`} />
           <p className={`text-sm font-medium ${heading}`}>No custom banners added yet</p>
-          <p className={`mt-1 text-xs ${muted}`}>Click &ldquo;Add Banner&rdquo; to upload your own product banner for the homepage.</p>
+          <p className={`mt-1 text-xs ${muted}`}>
+            Click &ldquo;Add Banner&rdquo; to upload a new banner, or import your current 9 website banners so you can view and edit them directly.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              disabled={saving}
+              onClick={handleSeedDefaults}
+              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
+                darkMode ? 'border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20' : 'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100'
+              }`}
+            >
+              Load Current Website Banners (9)
+            </button>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
