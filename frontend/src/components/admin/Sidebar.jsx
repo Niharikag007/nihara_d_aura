@@ -146,7 +146,7 @@ export default function Sidebar({ collapsed, onCollapse }) {
           {navGroups.map((group) => (
             <div key={group.label}>
               {!collapsed && (
-                <div className="px-3 mb-2 text-[10px] font-semibold tracking-wider text-white/30 uppercase" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <div className="px-3 mb-2 text-[10px] font-semibold tracking-wider text-[#d9b45b] uppercase" style={{ fontFamily: 'Manrope, sans-serif' }}>
                   {group.label}
                 </div>
               )}
@@ -198,7 +198,7 @@ export default function Sidebar({ collapsed, onCollapse }) {
             <button
               type="button"
               onClick={toggleMoreTools}
-              className="w-full flex items-center justify-between px-3 mb-2 text-[10px] font-semibold tracking-wider text-white/35 hover:text-white/65 uppercase transition-colors focus:outline-none"
+              className="w-full flex items-center justify-between px-3 mb-2 text-[10px] font-semibold tracking-wider text-[#d9b45b] hover:text-[#e8cb7c] uppercase transition-colors focus:outline-none"
               style={{ fontFamily: 'Manrope, sans-serif' }}
               title={showMoreTools ? 'Hide extra tools' : 'Show extra tools'}
             >
