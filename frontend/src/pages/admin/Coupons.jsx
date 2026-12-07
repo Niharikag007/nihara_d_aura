@@ -1,24 +1,30 @@
 import React, { useState } from 'react';
 import {
-  Tag, Plus, Trash2, Copy, Check, Calendar, Percent,
-  IndianRupee, Sparkles, ShieldCheck
+  Tag, Plus, Trash2, Copy, Check, Calendar, Pencil
 } from 'lucide-react';
 import useAdminStore from '../../store/useAdminStore';
 import Modal from '../../components/admin/Modal';
-import StatusPill from '../../components/admin/StatusPill';
 import { formatINR } from '../../utils/adminUtils';
+
+const toDateInput = (value) => {
+  if (!value) return '2026-12-31';
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? '2026-12-31' : parsed.toISOString().slice(0, 10);
+};
 
 export default function Coupons() {
   const {
     darkMode,
     coupons,
     addCoupon,
+    updateCoupon,
     toggleCoupon,
     deleteCoupon,
     addToast,
   } = useAdminStore();
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [editingCoupon, setEditingCoupon] = useState(null);
   const [copiedCode, setCopiedCode] = useState(null);
 
   const [formData, setFormData] = useState({
@@ -55,20 +61,53 @@ export default function Coupons() {
     addToast({ type: 'success', message: `Deleted coupon "${code}"` });
   };
 
-  const handleCreateCoupon = async (e) => {
+  const openCreateModal = () => {
+    setEditingCoupon(null);
+    setFormData({
+      code: '',
+      description: '',
+      type: 'percent',
+      value: '',
+      minOrder: '1999',
+      usageLimit: '100',
+      validTill: '2026-12-31',
+      isActive: true,
+    });
+    setErrors({});
+    setModalOpen(true);
+  };
+
+  const openEditModal = (coupon) => {
+    const isPercent = coupon.discountType === 'percentage' || coupon.type === 'percent';
+    setEditingCoupon(coupon);
+    setFormData({
+      code: coupon.code || '',
+      description: coupon.description || '',
+      type: isPercent ? 'percent' : 'flat',
+      value: String(coupon.discountValue ?? coupon.value ?? ''),
+      minOrder: String(coupon.minOrderValue ?? coupon.minOrder ?? 0),
+      usageLimit: String(coupon.usageLimit || 100),
+      validTill: toDateInput(coupon.validUntil ?? coupon.validTill),
+      isActive: coupon.isActive ?? true,
+    });
+    setErrors({});
+    setModalOpen(true);
+  };
+
+  const handleSaveCoupon = async (e) => {
     e.preventDefault();
     const newErrors = {};
     const cleanCode = formData.code.trim().toUpperCase();
 
     if (!cleanCode) {
       newErrors.code = 'Promo code is required';
-    } else if (coupons.some(c => c.code.toUpperCase() === cleanCode)) {
+    } else if (coupons.some(c => c.code.toUpperCase() === cleanCode && c.id !== editingCoupon?.id)) {
       newErrors.code = 'This promo code already exists. Use a unique code.';
     }
 
     if (!formData.description.trim()) newErrors.description = 'Description is required';
     if (!formData.value || parseFloat(formData.value) <= 0) newErrors.value = 'Enter a valid discount amount';
-    if (!formData.minOrder || parseFloat(formData.minOrder) < 0) newErrors.minOrder = 'Enter valid min order';
+    if (formData.minOrder === '' || parseFloat(formData.minOrder) < 0) newErrors.minOrder = 'Enter valid min order';
     if (!formData.usageLimit || parseInt(formData.usageLimit, 10) <= 0) newErrors.usageLimit = 'Enter usage limit';
 
     if (Object.keys(newErrors).length > 0) {
@@ -76,20 +115,28 @@ export default function Coupons() {
       return;
     }
 
-    const created = await addCoupon({
+    const payload = {
       code: cleanCode,
       description: formData.description.trim(),
-      type: formData.type,
-      value: parseFloat(formData.value),
-      minOrder: parseFloat(formData.minOrder),
+      discountType: formData.type === 'percent' ? 'percentage' : 'fixed',
+      discountValue: parseFloat(formData.value),
+      minOrderValue: parseFloat(formData.minOrder),
       usageLimit: parseInt(formData.usageLimit, 10),
-      validTill: formData.validTill,
+      validUntil: formData.validTill,
       isActive: formData.isActive,
-    });
-    if (!created) return;
+    };
 
-    addToast({ type: 'success', message: `Created VIP coupon "${cleanCode}"` });
+    const saved = editingCoupon
+      ? await updateCoupon(editingCoupon.id, payload)
+      : await addCoupon({ ...payload, validFrom: new Date().toISOString() });
+    if (!saved) return;
+
+    addToast({
+      type: 'success',
+      message: editingCoupon ? `Updated coupon "${cleanCode}"` : `Created VIP coupon "${cleanCode}"`,
+    });
     setModalOpen(false);
+    setEditingCoupon(null);
   };
 
   return (
@@ -110,20 +157,7 @@ export default function Coupons() {
           </p>
         </div>
         <button
-          onClick={() => {
-            setFormData({
-              code: '',
-              description: '',
-              type: 'percent',
-              value: '',
-              minOrder: '1999',
-              usageLimit: '100',
-              validTill: '2026-12-31',
-              isActive: true,
-            });
-            setErrors({});
-            setModalOpen(true);
-          }}
+          onClick={openCreateModal}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white shadow-sm transition-opacity hover:opacity-90 self-start sm:self-auto"
           style={{ background: 'linear-gradient(135deg, #d9b45b, #b58a2a)' }}
         >
@@ -135,9 +169,15 @@ export default function Coupons() {
       {/* ── Coupon Cards Grid ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {coupons.map((coupon) => {
-          const usedPct = coupon.usageLimit > 0
-            ? Math.min(100, Math.round((coupon.usedCount / coupon.usageLimit) * 100))
+          const isPercent = coupon.discountType === 'percentage' || coupon.type === 'percent';
+          const discountVal = Number(coupon.discountValue ?? coupon.value ?? 0);
+          const minOrderVal = Number(coupon.minOrderValue ?? coupon.minOrder ?? 0);
+          const usageLimitVal = Number(coupon.usageLimit || 0);
+          const usedCountVal = Number(coupon.usedCount || 0);
+          const usedPct = usageLimitVal > 0
+            ? Math.min(100, Math.round((usedCountVal / usageLimitVal) * 100))
             : 0;
+          const validTillText = toDateInput(coupon.validUntil ?? coupon.validTill);
 
           return (
             <div
@@ -191,22 +231,22 @@ export default function Coupons() {
 
                 {/* Description & Value */}
                 <p className="text-xs text-stone-600 dark:text-stone-400 mb-2">
-                  {coupon.description}
+                  {coupon.description || `${coupon.code} discount offer`}
                 </p>
 
                 <div className="text-xl font-bold font-serif mb-4 text-[#1e1519] dark:text-white">
-                  {coupon.type === 'percent'
-                    ? `${coupon.value}% off`
-                    : `₹${coupon.value.toLocaleString('en-IN')} flat off`}
+                  {isPercent
+                    ? `${discountVal}% off`
+                    : `₹${discountVal.toLocaleString('en-IN')} flat off`}
                   <span className="text-xs font-normal font-sans text-stone-400 ml-2">
-                    (Min. order {formatINR(coupon.minOrder)})
+                    (Min. order {formatINR(minOrderVal)})
                   </span>
                 </div>
 
                 {/* Usage Progress Bar */}
                 <div className="mb-4">
                   <div className="flex justify-between text-[11px] text-stone-500 mb-1">
-                    <span>Usage: {coupon.usedCount} of {coupon.usageLimit} redeemed</span>
+                    <span>Usage: {usedCountVal} of {usageLimitVal || '∞'} redeemed</span>
                     <span className="font-semibold">{usedPct}%</span>
                   </div>
                   <div className="w-full h-2 rounded-full bg-stone-200 dark:bg-stone-800 overflow-hidden">
@@ -225,30 +265,40 @@ export default function Coupons() {
               <div className="pt-3 border-t border-inherit flex items-center justify-between text-[11px] text-stone-400">
                 <div className="flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5" />
-                  <span>Valid till {coupon.validTill}</span>
+                  <span>Valid till {validTillText}</span>
                 </div>
-                <button
-                  type="button"
-                  aria-label={`Delete coupon ${coupon.code}`}
-                  onClick={() => handleDelete(coupon.id, coupon.code)}
-                  className="p-1 rounded-md text-stone-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    aria-label={`Edit coupon ${coupon.code}`}
+                    onClick={() => openEditModal(coupon)}
+                    className="p-1.5 rounded-md text-stone-400 hover:text-[#b58a2a] hover:bg-amber-50 dark:hover:bg-amber-500/10 transition-colors"
+                  >
+                    <Pencil className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`Delete coupon ${coupon.code}`}
+                    onClick={() => handleDelete(coupon.id, coupon.code)}
+                    className="p-1.5 rounded-md text-stone-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* ── Create Coupon Modal ── */}
+      {/* ── Create / Edit Coupon Modal ── */}
       <Modal
         open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        title="Create VIP promo code"
+        onClose={() => { setModalOpen(false); setEditingCoupon(null); }}
+        title={editingCoupon ? `Edit coupon "${editingCoupon.code}"` : 'Create VIP promo code'}
         subtitle="Set up discount parameters, minimum basket thresholds, and redemption caps"
       >
-        <form onSubmit={handleCreateCoupon} className="space-y-4">
+        <form onSubmit={handleSaveCoupon} className="space-y-4">
           <div>
             <label className="block text-xs font-semibold mb-1 text-stone-700 dark:text-stone-300">
               Promo code (uppercase, unique) *
@@ -374,7 +424,7 @@ export default function Coupons() {
               className="px-5 py-2 rounded-xl text-xs font-semibold text-white shadow-sm hover:opacity-90 transition-opacity"
               style={{ background: 'linear-gradient(135deg, #d9b45b, #b58a2a)' }}
             >
-              Create voucher
+              {editingCoupon ? 'Save changes' : 'Create voucher'}
             </button>
           </div>
         </form>

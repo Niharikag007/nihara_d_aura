@@ -213,6 +213,9 @@ const useAdminStore = create((set, get) => ({
   addCoupon: async (coupon) => perform(set, () => adminApi.createCoupon(coupon), (result) => {
     set((state) => ({ coupons: [result.coupon, ...state.coupons] }));
   }),
+  updateCoupon: async (id, patch) => perform(set, () => adminApi.updateCoupon(id, patch), (result) => {
+    set((state) => ({ coupons: state.coupons.map((item) => item.id === id ? result.coupon : item) }));
+  }),
   toggleCoupon: async (id) => {
     const coupon = get().coupons.find((item) => item.id === id);
     if (!coupon) return showFailure(set, new Error('Coupon not found'));

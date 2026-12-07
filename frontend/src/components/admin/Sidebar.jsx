@@ -34,6 +34,7 @@ const navGroups = [
     label: 'Marketing',
     items: [
       { to: '/admin/banners', icon: Image, label: 'Banners' },
+      { to: '/admin/coupons', icon: Tag, label: 'Coupons', badgeKey: 'activeCoupons' },
       { to: '/admin/customers', icon: Users, label: 'Customers' },
     ],
   },
@@ -50,7 +51,6 @@ const optionalGroup = {
   items: [
     { to: '/admin/analytics', icon: BarChart3, label: 'Analytics' },
     { to: '/admin/inventory', icon: Boxes, label: 'Inventory', badgeKey: 'lowStock' },
-    { to: '/admin/coupons', icon: Tag, label: 'Coupons', badgeKey: 'activeCoupons' },
     { to: '/admin/playbook', icon: BookOpen, label: 'Playbook' },
   ],
 };

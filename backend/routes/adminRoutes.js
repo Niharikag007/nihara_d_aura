@@ -99,6 +99,9 @@ router.get('/dashboard', async (req, res) => {
         validFrom: c.validFrom,
         validUntil: c.validUntil,
         isActive: c.isActive,
+        usageLimit: c.usageLimit ?? 0,
+        usedCount: c.usedCount ?? 0,
+        description: c.description || '',
         createdAt: c.createdAt,
       })),
       customers: customers.map(c => ({
@@ -765,9 +768,30 @@ router.delete('/appointments/:id', async (req, res) => {
 });
 
 // 7. Coupons
+function normalizeCouponPayload(body = {}, isCreate = false) {
+  const payload = {};
+  if (body.code !== undefined) payload.code = String(body.code).trim().toUpperCase();
+  if (body.description !== undefined) payload.description = String(body.description).trim();
+  const rawType = body.discountType ?? body.type;
+  if (rawType !== undefined) {
+    payload.discountType = rawType === 'percent' || rawType === 'percentage' ? 'percentage' : 'fixed';
+  }
+  const rawValue = body.discountValue ?? body.value;
+  if (rawValue !== undefined) payload.discountValue = Number(rawValue);
+  const rawMin = body.minOrderValue ?? body.minOrder;
+  if (rawMin !== undefined) payload.minOrderValue = Number(rawMin) || 0;
+  if (body.usageLimit !== undefined) payload.usageLimit = Number(body.usageLimit) || 0;
+  if (body.isActive !== undefined) payload.isActive = Boolean(body.isActive);
+  const rawValidUntil = body.validUntil ?? body.validTill;
+  if (rawValidUntil) payload.validUntil = new Date(rawValidUntil);
+  if (body.validFrom) payload.validFrom = new Date(body.validFrom);
+  else if (isCreate) payload.validFrom = new Date();
+  return payload;
+}
+
 router.post('/coupons', async (req, res) => {
   try {
-    const couponData = req.body;
+    const couponData = normalizeCouponPayload(req.body, true);
     const coupon = new Coupon(couponData);
     const savedCoupon = await coupon.save();
 
@@ -794,7 +818,8 @@ router.post('/coupons', async (req, res) => {
 router.patch('/coupons/:id', async (req, res) => {
   try {
     const { id } = req.params;
-    const updatedCoupon = await Coupon.findByIdAndUpdate(id, req.body, {
+    const patch = normalizeCouponPayload(req.body, false);
+    const updatedCoupon = await Coupon.findByIdAndUpdate(id, patch, {
       new: true,
       runValidators: true,
     });
