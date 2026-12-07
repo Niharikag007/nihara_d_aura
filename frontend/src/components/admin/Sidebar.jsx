@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, BarChart3, Package, ShoppingBag, CalendarDays, Scissors, Layers, Boxes,
-  Tag, Users, BookOpen, Settings, Moon, Sun, ChevronLeft, Sparkles, LogOut, Image
+  Tag, Users, BookOpen, Settings, Moon, Sun, ChevronLeft, ChevronDown, Sparkles, LogOut, Image
 } from 'lucide-react';
 import useAdminStore from '../../store/useAdminStore';
 import { useAuth } from '../../context/AuthContext';
@@ -12,37 +12,72 @@ const navGroups = [
     label: 'Run the store',
     items: [
       { to: '/admin', icon: LayoutDashboard, label: 'Overview', end: true },
-      { to: '/admin/analytics', icon: BarChart3, label: 'Analytics' },
     ],
   },
   {
-    label: 'Manage',
+    label: 'Shop',
     items: [
+      { to: '/admin/orders', icon: ShoppingBag, label: 'Orders', badgeKey: 'ordersToShip' },
       { to: '/admin/products', icon: Package, label: 'Products', badgeKey: 'products' },
       { to: '/admin/categories', icon: Layers, label: 'Categories', badgeKey: 'categories' },
-      { to: '/admin/banners', icon: Image, label: 'Banners' },
-      { to: '/admin/inventory', icon: Boxes, label: 'Inventory', badgeKey: 'lowStock' },
+    ],
+  },
+  {
+    label: 'Salon',
+    items: [
+      { to: '/admin/appointments', icon: CalendarDays, label: 'Appointments', badgeKey: 'upcoming' },
       { to: '/admin/services', icon: Scissors, label: 'Services', badgeKey: 'services' },
       { to: '/admin/artists', icon: Sparkles, label: 'Specialists' },
-      { to: '/admin/orders', icon: ShoppingBag, label: 'Orders', badgeKey: 'ordersToShip' },
-      { to: '/admin/appointments', icon: CalendarDays, label: 'Appointments', badgeKey: 'upcoming' },
-      { to: '/admin/coupons', icon: Tag, label: 'Coupons', badgeKey: 'activeCoupons' },
+    ],
+  },
+  {
+    label: 'Marketing',
+    items: [
+      { to: '/admin/banners', icon: Image, label: 'Banners' },
       { to: '/admin/customers', icon: Users, label: 'Customers' },
     ],
   },
   {
-    label: 'Help',
+    label: 'System',
     items: [
-      { to: '/admin/playbook', icon: BookOpen, label: 'Playbook' },
       { to: '/admin/settings', icon: Settings, label: 'Settings' },
     ],
   },
 ];
 
+const optionalGroup = {
+  label: 'More tools',
+  items: [
+    { to: '/admin/analytics', icon: BarChart3, label: 'Analytics' },
+    { to: '/admin/inventory', icon: Boxes, label: 'Inventory', badgeKey: 'lowStock' },
+    { to: '/admin/coupons', icon: Tag, label: 'Coupons', badgeKey: 'activeCoupons' },
+    { to: '/admin/playbook', icon: BookOpen, label: 'Playbook' },
+  ],
+};
+
 export default function Sidebar({ collapsed, onCollapse }) {
   const navigate = useNavigate();
   const { logout } = useAuth();
   const { darkMode, toggleDark, products, categories, services, orders, appointments, coupons, settings } = useAdminStore();
+  const [showMoreTools, setShowMoreTools] = useState(() => {
+    try {
+      return localStorage.getItem('nihara_admin_more_tools') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const toggleMoreTools = () => {
+    setShowMoreTools((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('nihara_admin_more_tools', String(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   const handleLogout = () => {
     logout();
@@ -157,6 +192,55 @@ export default function Sidebar({ collapsed, onCollapse }) {
               </div>
             </div>
           ))}
+
+          {/* Collapsible optional tools */}
+          <div>
+            <button
+              type="button"
+              onClick={toggleMoreTools}
+              className="w-full flex items-center justify-between px-3 mb-2 text-[10px] font-semibold tracking-wider text-white/35 hover:text-white/65 uppercase transition-colors focus:outline-none"
+              style={{ fontFamily: 'Manrope, sans-serif' }}
+              title={showMoreTools ? 'Hide extra tools' : 'Show extra tools'}
+            >
+              {!collapsed ? <span>{optionalGroup.label}</span> : <span className="mx-auto">•••</span>}
+              {!collapsed && (
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showMoreTools ? 'rotate-180' : ''}`} />
+              )}
+            </button>
+            {showMoreTools && (
+              <div className="space-y-0.5">
+                {optionalGroup.items.map(({ to, icon: Icon, label, badgeKey }) => (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    className={({ isActive }) =>
+                      `group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-amber-500/50 ${
+                        isActive
+                          ? 'text-white shadow-lg'
+                          : 'text-white/50 hover:text-white/80 hover:bg-white/5'
+                      }`
+                    }
+                    style={({ isActive }) =>
+                      isActive ? { background: 'linear-gradient(135deg, #d9b45b, #b58a2a)', fontFamily: 'Manrope, sans-serif' } : { fontFamily: 'Manrope, sans-serif' }
+                    }
+                  >
+                    <Icon className="w-[18px] h-[18px] flex-shrink-0" />
+                    {!collapsed && <span className="truncate">{label}</span>}
+                    {!collapsed && badgeKey && badges[badgeKey] > 0 && (
+                      <span className="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded-md min-w-[20px] text-center bg-white/15 text-white/70">
+                        {badges[badgeKey]}
+                      </span>
+                    )}
+                    {collapsed && badgeKey && badges[badgeKey] > 0 && (
+                      <span className="absolute -top-0.5 -right-0.5 text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full bg-white/20 text-white/70">
+                        {badges[badgeKey]}
+                      </span>
+                    )}
+                  </NavLink>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
 
         {/* Logout button */}

@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import {
-  Save, Download, Upload, Moon, Sun
+  Save, Download, Upload, Moon, Sun, BookOpen, ArrowRight
 } from 'lucide-react';
 import useAdminStore from '../../store/useAdminStore';
 import ChartCard from '../../components/admin/ChartCard';
@@ -384,6 +385,26 @@ export default function Settings() {
                 </button>
               </div>
             </div>
+          </ChartCard>
+
+          <ChartCard
+            title="Admin playbook & guide"
+            subtitle="Step-by-step operations manual for daily store & salon tasks"
+          >
+            <Link
+              to="/admin/playbook"
+              className={`flex items-center justify-between p-3.5 rounded-xl border text-xs font-semibold transition-colors ${
+                darkMode
+                  ? 'bg-[#121010] border-white/10 text-stone-200 hover:border-[#b58a2a]'
+                  : 'bg-[#faf9f7] border-stone-200 text-stone-800 hover:border-[#b58a2a]'
+              }`}
+            >
+              <span className="inline-flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-[#b58a2a]" />
+                Open Daily Playbook
+              </span>
+              <ArrowRight className="w-4 h-4 text-stone-400" />
+            </Link>
           </ChartCard>
 
         </div>
