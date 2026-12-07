@@ -59,7 +59,7 @@ export default function Artists() {
   const saveArtist = async (event) => {
     event.preventDefault();
     const nextErrors = {};
-    if (!form.name.trim()) nextErrors.name = 'Enter the artist name.';
+    if (!form.name.trim()) nextErrors.name = 'Enter the specialist name.';
     const rating = Number(form.rating);
     if (!Number.isFinite(rating) || rating < 0 || rating > 5) nextErrors.rating = 'Rating must be between 0 and 5.';
     const reviewCount = Number(form.reviewCount);
@@ -76,7 +76,7 @@ export default function Artists() {
     }
     if (avatar && !sitePath && !secureRemoteUrl) nextErrors.avatar = 'Use an HTTPS image URL or a site-relative image path.';
     const specialties = form.specialties.split('\n').map((item) => item.trim()).filter(Boolean);
-    if (specialties.length > 12) nextErrors.specialties = 'An artist can have up to 12 specialties.';
+    if (specialties.length > 12) nextErrors.specialties = 'A specialist can have up to 12 specialties.';
 
     if (Object.keys(nextErrors).length) {
       setErrors(nextErrors);
@@ -110,7 +110,7 @@ export default function Artists() {
   const confirmDelete = async () => {
     if (!pendingDelete) return;
     const deleted = await deleteArtist(pendingDelete.id);
-    if (deleted) addToast({ type: 'success', message: `Removed “${pendingDelete.name}” from the artist team` });
+    if (deleted) addToast({ type: 'success', message: `Removed “${pendingDelete.name}” from the specialists team` });
     setPendingDelete(null);
   };
 
@@ -126,16 +126,16 @@ export default function Artists() {
             <Sparkles className="h-3.5 w-3.5" /> Creative team
           </p>
           <h1 className={`font-serif text-3xl font-semibold sm:text-4xl ${heading}`} style={{ fontFamily: '"Cormorant Garamond", serif' }}>
-            Artists & stylists
+            Specialists & stylists
           </h1>
-          <p className={`mt-1 text-sm ${muted}`}>Manage the artists shown on services, bookings, and the public site.</p>
+          <p className={`mt-1 text-sm ${muted}`}>Manage the specialists shown on services, bookings, and the public site.</p>
         </div>
         <button
           type="button"
           onClick={openCreate}
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#d9b45b] to-[#b58a2a] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2"
         >
-          <Plus className="h-4 w-4" /> Add artist
+          <Plus className="h-4 w-4" /> Add specialist
         </button>
       </header>
 
@@ -148,30 +148,30 @@ export default function Artists() {
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search artists"
+            placeholder="Search specialists"
             className={`w-full bg-transparent text-sm outline-none placeholder:text-stone-400 ${heading}`}
-            aria-label="Search artists"
+            aria-label="Search specialists"
           />
         </label>
-        <span className={`text-xs ${muted}`}>{visibleArtists.length} artist{visibleArtists.length === 1 ? '' : 's'}</span>
+        <span className={`text-xs ${muted}`}>{visibleArtists.length} specialist{visibleArtists.length === 1 ? '' : 's'}</span>
       </div>
 
       {loading && artists.length === 0 ? (
         <div className={`flex min-h-56 items-center justify-center gap-3 rounded-2xl border ${surface} ${muted}`}>
-          <LoaderCircle className="h-5 w-5 animate-spin text-[#b58a2a]" /> Loading artists…
+          <LoaderCircle className="h-5 w-5 animate-spin text-[#b58a2a]" /> Loading specialists…
         </div>
       ) : visibleArtists.length === 0 ? (
         <div className={`rounded-2xl border px-6 py-14 text-center ${surface}`}>
           <UserRound className="mx-auto mb-3 h-8 w-8 text-[#b58a2a]" />
           <h2 className={`font-serif text-xl font-semibold ${heading}`} style={{ fontFamily: '"Cormorant Garamond", serif' }}>
-            {search ? 'No matching artists' : 'No artists yet'}
+            {search ? 'No matching specialists' : 'No specialists yet'}
           </h2>
           <p className={`mx-auto mt-1 max-w-md text-sm ${muted}`}>
-            {search ? 'Try another search term or clear your search.' : 'Add an artist to showcase your salon team on the public site.'}
+            {search ? 'Try another search term or clear your search.' : 'Add a specialist to showcase your salon team on the public site.'}
           </p>
           {!search && (
             <button type="button" onClick={openCreate} className="mt-5 text-sm font-semibold text-[#9b711e] hover:underline focus:outline-none focus:ring-2 focus:ring-amber-500">
-              Add the first artist
+              Add the first specialist
             </button>
           )}
         </div>
@@ -180,7 +180,7 @@ export default function Artists() {
           <div className={`hidden grid-cols-[minmax(0,2fr)_140px_120px_110px_112px] gap-4 border-b px-5 py-3 text-[10px] font-bold uppercase tracking-[0.16em] sm:grid ${
             darkMode ? 'border-white/10 text-stone-500' : 'border-stone-100 text-stone-400'
           }`}>
-            <span>Artist</span><span>Role</span><span>Experience</span><span>Rating</span><span className="text-right">Actions</span>
+            <span>Specialist</span><span>Role</span><span>Experience</span><span>Rating</span><span className="text-right">Actions</span>
           </div>
           <ul className="divide-y divide-stone-100 dark:divide-white/10">
             {visibleArtists.map((artist) => (
@@ -246,12 +246,12 @@ export default function Artists() {
       <Modal
         open={modalOpen}
         onClose={() => !saving && setModalOpen(false)}
-        title={editing ? 'Edit artist' : 'Add an artist'}
-        subtitle="Changes are saved to the artist directory and shown across the public site."
+        title={editing ? 'Edit specialist' : 'Add a specialist'}
+        subtitle="Changes are saved to the specialist directory and shown across the public site."
       >
         <form className="space-y-4" onSubmit={saveArtist} noValidate>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Artist name" error={errors.name} darkMode={darkMode}>
+            <Field label="Specialist name" error={errors.name} darkMode={darkMode}>
               <input value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} maxLength={120} />
             </Field>
             <Field label="Role" error={errors.role} darkMode={darkMode}>
@@ -282,7 +282,7 @@ export default function Artists() {
             </button>
             <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-[#b58a2a] px-4 py-2 text-sm font-semibold text-white hover:bg-[#9d751e] disabled:cursor-wait disabled:opacity-60">
               {saving && <LoaderCircle className="h-4 w-4 animate-spin" />}
-              {editing ? 'Save changes' : 'Create artist'}
+              {editing ? 'Save changes' : 'Create specialist'}
             </button>
           </div>
         </form>
@@ -292,9 +292,9 @@ export default function Artists() {
         open={Boolean(pendingDelete)}
         onClose={() => setPendingDelete(null)}
         onConfirm={confirmDelete}
-        title={`Remove “${pendingDelete?.name || 'artist'}”?`}
-        message="This removes the artist from the public site. Existing bookings keep their saved artist details."
-        confirmText="Remove artist"
+        title={`Remove “${pendingDelete?.name || 'specialist'}”?`}
+        message="This removes the specialist from the public site. Existing bookings keep their saved specialist details."
+        confirmText="Remove specialist"
       />
     </section>
   );

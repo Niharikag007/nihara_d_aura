@@ -176,7 +176,7 @@ export default function Appointments() {
             {val}
           </span>
           <span className="text-[11px] text-stone-400 block">
-            Artist: {row.artist || 'Unassigned'} • {row.duration} mins
+            Specialist: {row.artist || 'Unassigned'} • {row.duration} mins
           </span>
         </div>
       ),

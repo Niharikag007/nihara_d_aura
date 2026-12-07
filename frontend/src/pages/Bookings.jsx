@@ -136,7 +136,7 @@ export default function Bookings() {
                   {booking.title}
                 </h3>
                 <p className="text-xs text-stone-500 mt-0.5">
-                  Artist: <strong className="text-stone-800">{booking.artist}</strong>
+                  Specialist: <strong className="text-stone-800">{booking.artist}</strong>
                 </p>
               </div>
 

@@ -731,10 +731,10 @@ export default function Booking() {
           <div className="space-y-6 animate-fade-in">
             <div>
               <h2 className="font-serif text-xl font-bold text-[#1C1917]">
-                Choose Master Artist
+                Choose Specialist
               </h2>
               <p className="text-xs text-stone-500 mt-1">
-                Select preferred artist or choose "Any Available Specialist"
+                Select preferred specialist or choose "Any Available Specialist"
               </p>
             </div>
 
@@ -863,7 +863,7 @@ export default function Booking() {
                 </div>
               )}
               <div className="flex justify-between py-1">
-                <span className="text-stone-500">Artist</span>
+                <span className="text-stone-500">Specialist</span>
                 <span className="font-semibold text-stone-900">{selectedArtist.name}</span>
               </div>
             </div>
