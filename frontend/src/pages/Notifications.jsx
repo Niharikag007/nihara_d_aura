@@ -2,7 +2,6 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trash2, Bell, Clock, User, Package, Heart, Sparkles } from 'lucide-react';
 import { useNotifications } from '../context/NotificationContext';
-import Footer from '../components/common/Footer';
 
 export default function Notifications() {
   const navigate = useNavigate();
@@ -171,9 +170,6 @@ export default function Notifications() {
         </div>
 
       </div>
-
-      {/* Bottom Half - Footer */}
-      <Footer />
     </div>
   );
 }
