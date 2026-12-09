@@ -254,7 +254,7 @@ export default function Checkout() {
 
   return (
     <div className="min-h-screen bg-transparent px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-xl">
+      <div className="mx-auto max-w-3xl">
         
         {/* Top Header matching reference */}
         <div className="relative mb-6 flex items-center justify-center">
