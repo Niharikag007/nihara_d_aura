@@ -17,7 +17,7 @@ router.get('/', async (req, res) => {
       success: true,
       orders: orders.map(order => ({
         id: order._id,
-        orderId: order.orderId || `ORD-${String(order._id).slice(-8).toUpperCase()}`,
+        orderId: String(order._id),
         createdAt: order.createdAt,
         items: order.items,
         shippingAddress: order.shippingAddress,
@@ -40,9 +40,15 @@ router.post('/', async (req, res) => {
     if (!req.user) {
       return res.status(401).json({ success: false, message: 'Sign in required' });
     }
-    const paymentMethod = ['UPI', 'COD', 'ONLINE'].includes(req.body.paymentMethod)
+    const paymentMethod = ['UPI', 'COD'].includes(req.body.paymentMethod)
       ? req.body.paymentMethod
       : null;
+    if (req.body.paymentMethod === 'ONLINE') {
+      return res.status(400).json({
+        success: false,
+        message: 'Online orders can only be created after payment verification.',
+      });
+    }
     if (!paymentMethod) {
       return res.status(400).json({ success: false, message: 'paymentMethod must be UPI or COD' });
     }
@@ -53,9 +59,7 @@ router.post('/', async (req, res) => {
       quantity: Number(item.qty || item.quantity) || 1,
       subtotal: Number(item.price) || 0,
     }));
-    const generatedOrderId = `ORD-${Date.now().toString().slice(-6)}${Math.random().toString(36).substring(2, 5).toUpperCase()}`;
     const order = await Order.create({
-      orderId: generatedOrderId,
       userId: req.user._id,
       customerName: req.body.customer || req.user.name,
       customerEmail: req.body.email || req.user.email,
@@ -72,12 +76,12 @@ router.post('/', async (req, res) => {
       notes: req.body.couponCode ? `Coupon: ${req.body.couponCode}` : '',
     });
     if (req.io) req.io.emit('order:created', { id: order._id });
-    notifyNewOrder(order, `ORD-${String(order._id).slice(-8).toUpperCase()}`);
+    notifyNewOrder(order, String(order._id));
     res.status(201).json({
       success: true,
       order: {
         id: order._id,
-        orderId: `ORD-${String(order._id).slice(-8).toUpperCase()}`,
+        orderId: String(order._id),
         createdAt: order.createdAt,
         items: order.items,
         shippingAddress: order.shippingAddress,

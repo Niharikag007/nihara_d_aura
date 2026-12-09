@@ -187,11 +187,6 @@ export default function Checkout() {
 
     try {
       const { order: razorpayOrder } = await api.createRazorpayOrder(totalAmount);
-      const res = await api.createOrder(buildOrderPayload('ONLINE', razorpayOrder.id));
-      if (!res?.order) {
-        throw new Error(res?.message || 'Order could not be saved. Please try again.');
-      }
-      const createdOrder = res.order;
 
       await loadRazorpayScript();
       const options = {
@@ -199,7 +194,7 @@ export default function Checkout() {
         amount: razorpayOrder.amount,
         currency: razorpayOrder.currency || 'INR',
         name: "Nihara D'Aura",
-        description: `Order ${createdOrder.orderId || ''}`,
+        description: 'Nihara D\'Aura Online Order',
         order_id: razorpayOrder.id,
         prefill: {
           name: deliveryAddress.fullName.trim(),
@@ -209,30 +204,37 @@ export default function Checkout() {
         theme: { color: '#C59B27' },
         handler: async (response) => {
           try {
-            await api.verifyPayment({
+            const verifyRes = await api.verifyPayment({
               razorpay_order_id: response.razorpay_order_id,
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_signature: response.razorpay_signature,
+              orderData: buildOrderPayload('ONLINE', response.razorpay_order_id),
             });
-            setCreatedOrderDetails({ ...createdOrder, paymentMethod: 'ONLINE', paymentStatus: 'Paid' });
+            setCreatedOrderDetails({ ...verifyRes.order, paymentMethod: 'ONLINE', paymentStatus: 'Paid' });
             setIsSuccessModalOpen(true);
             clearCart();
           } catch (verifyError) {
-            setOrderError(verifyError.message || 'Payment was received but verification failed. Please contact support with your order ID.');
+            setOrderError(verifyError.message || 'Payment was received but verification failed. Please contact support with your payment ID.');
+          } finally {
+            setIsPlacingOrder(false);
           }
         },
         modal: {
           ondismiss: () => {
-            setOrderError('Payment was cancelled. Your order is saved with payment pending — you can complete payment later or choose another method.');
+            setIsPlacingOrder(false);
+            setOrderError('Payment was cancelled. No order was placed — you can retry or choose another payment method.');
           },
         },
       };
       const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', (resp) => {
+        setIsPlacingOrder(false);
+        setOrderError(resp?.error?.description || 'Payment failed. No order was placed.');
+      });
       rzp.open();
     } catch (error) {
       console.error('Online payment failed:', error.message);
       setOrderError(error.message || 'Online payment could not be started. Please try again.');
-    } finally {
       setIsPlacingOrder(false);
     }
   };
