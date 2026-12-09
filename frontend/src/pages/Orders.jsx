@@ -176,7 +176,7 @@ export default function Orders() {
         {/* Order Header */}
         <div className="mb-6">
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917]">
-            Order <span className="font-mono text-xl sm:text-2xl text-stone-700">{selectedOrder.orderId || selectedOrder.id}</span>
+            Order <span className="font-mono text-xl sm:text-2xl text-stone-700">{selectedOrder.id || selectedOrder.orderId}</span>
           </h1>
           <p className="mt-1 text-xs text-stone-500">
             Placed on {formatDate(selectedOrder.createdAt)}
@@ -501,7 +501,7 @@ export default function Orders() {
                           <Package className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" />
                           <div>
                             <span className="font-mono font-bold text-xs text-stone-900 block">
-                              {order.orderId || order.id}
+                              {order.id || order.orderId}
                             </span>
                             <span className="text-[11px] text-stone-500 block mt-0.5">
                               Deliver to: {recipient}
